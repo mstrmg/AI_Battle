@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FAR LOFT (prototype)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <canvas id="overlay"></canvas>
+    <div id="title">
+      <div class="inner">
+        <h1>FAR LOFT</h1>
+        <p class="sub">prototype 0.1: the loft, three ranges, one truck</p>
+        <div id="load"><div id="bar"></div></div>
+        <p id="hint">Loading...</p>
+        <div class="keys">
+          <div><b>Mouse</b> look</div>
+          <div><b>Right mouse</b> shoulder rifle / lower</div>
+          <div><b>Left mouse</b> fire</div>
+          <div><b>Wheel</b> scope magnification</div>
+          <div><b>W / S</b> elevation dial up / down (0.1 mil)</div>
+          <div><b>X</b> dial back to zero</div>
+          <div><b>Shift</b> hold breath</div>
+          <div><b>F</b> rangefinder (click to lase)</div>
+          <div><b>G</b> wind meter (hold it out the window)</div>
+          <div><b>R</b> reload</div>
+        </div>
+        <p class="small">No markers. No hit indicators. Read the wind, check your dial, decide.</p>
+      </div>
+    </div>
+    <div id="debug"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
