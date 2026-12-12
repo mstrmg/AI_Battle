@@ -1,0 +1,18 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; }
+#view, #overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#overlay { pointer-events: none; }
+#title { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(10,10,8,0.55), rgba(0,0,0,0.88)); color: #d9d2bf; cursor: pointer; }
+#title.hidden { display: none; }
+#title .inner { max-width: 640px; padding: 32px; }
+#title h1 { font-weight: normal; letter-spacing: 0.4em; font-size: 46px; margin: 0 0 4px; color: #efe6cf; }
+#title .sub { margin: 0 0 22px; opacity: 0.7; font-style: italic; }
+#load { height: 2px; background: rgba(255,255,255,0.12); margin: 10px 0 8px; }
+#bar { height: 100%; width: 0; background: #d9c79a; transition: width 0.2s; }
+#hint { margin: 0 0 20px; letter-spacing: 0.08em; }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; font-size: 14px; opacity: 0.85; }
+.keys > div { display: flex; align-items: baseline; }
+.keys b { color: #efe6cf; font-weight: normal; flex: 0 0 96px; opacity: 0.75; }
+.small { font-size: 13px; opacity: 0.55; margin-top: 22px; font-style: italic; }
+#debug { position: fixed; left: 8px; top: 8px; color: #9f9; font: 12px monospace; white-space: pre; pointer-events: none; text-shadow: 0 0 3px #000; }
+body.nolock #view { cursor: none; }
