@@ -101,9 +101,9 @@ tools/          mc700.mjs, Monte Carlo of the 700 m wind call
 ## Asset credits
 
 - Models, textures and the HDR sky (`kloofendal_48d_partly_cloudy_puresky`): [Poly Haven](https://polyhaven.com), CC0.
-- Soldier: **placeholder** — the rigged "Soldier.glb" from the three.js examples
-  (a Mixamo character), re-coloured in code. Mixamo's terms do not allow
-  redistributing the character file on its own, so this must be replaced by an
-  original rigged soldier before the repository or a build is made public.
+- Soldier: **placeholder** — the rigged "Soldier.glb" that ships with the
+  three.js examples (originally a Mixamo character), re-coloured in code. It is
+  only here to prove the hit boxes and animation layering; replace it with an
+  original rigged soldier before any release.
 - Truck: original, built in Blender for FAR LOFT.
 - Sound: synthesised at runtime with Web Audio, no sample files.
