@@ -1,33 +1,26 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 
 const BASE = import.meta.env.BASE_URL + 'assets/';
 
 export const MODEL_NAMES = [
-  'bolt_action_rifle_7_62', 'binoculars', 'grass_medium_01', 'grass_medium_02',
-  'shrub_01', 'shrub_02', 'shrub_04', 'tree_small_02', 'dead_tree_trunk', 'old_military_crate',
+  'bolt_action_rifle_7_62', 'shrub_02', 'shrub_04', 'tree_small_02', 'old_military_crate',
   'wooden_military_crate', 'ammo_box', 'metal_jerrycan_green', 'barrel_03', 'wooden_crate_01',
-  'old_tyre', 'concrete_road_barrier', 'wooden_ladder', 'Lantern_01', 'nettle_plant',
-  'weed_plant_02', 'truck', 'soldier',
+  'old_tyre', 'concrete_road_barrier', 'wooden_ladder', 'Lantern_01', 'truck', 'soldier',
 ];
 
 export const TEXTURE_SETS = [
-  'sparse_grass', 'leafy_grass', 'farm_soil', 'muddy_tracks', 'gravel_road',
+  'sparse_grass', 'leafy_grass', 'farm_soil', 'gravel_road',
   'weathered_plank_siding', 'old_planks_02', 'rusty_corrugated_iron', 'green_metal_rust',
-  'corrugated_iron_02', 'bark_brown_02', 'withered_grass', 'brown_mud_dry', 'rough_wood',
-  'dry_ground_01',
+  'corrugated_iron_02', 'withered_grass', 'brown_mud_dry', 'rough_wood',
 ];
 
 export class Assets {
   constructor(renderer) {
     this.renderer = renderer;
     this.manager = new THREE.LoadingManager();
-    const draco = new DRACOLoader(this.manager);
-    draco.setDecoderPath(import.meta.env.BASE_URL + 'draco/');
     this.gltf = new GLTFLoader(this.manager);
-    this.gltf.setDRACOLoader(draco);
     this.tex = new THREE.TextureLoader(this.manager);
     this.models = {};
     this.textures = {};

@@ -214,33 +214,54 @@ function drawDebug() {
   ].join('\n');
 }
 
+// Pointer lock gives unlimited mouse look. Some embeds (sandboxed frames) refuse
+// it: then the game falls back to plain mouse movement over the canvas.
+let lockOK = true;
+function tryLock() {
+  if (!lockOK) return;
+  try {
+    const p = canvas.requestPointerLock?.();
+    if (p && p.catch) p.catch(() => noLock());
+  } catch {
+    noLock();
+  }
+}
+function noLock() {
+  lockOK = false;
+  document.body.classList.add('nolock');
+}
+document.addEventListener('pointerlockerror', noLock);
+const playing = () => started && (document.pointerLockElement === canvas || !lockOK);
+
 title.addEventListener('click', () => {
   if (!player) return;
   audio.init();
   started = true;
   title.classList.add('hidden');
-  canvas.requestPointerLock?.();
+  tryLock();
 });
 canvas.addEventListener('click', () => {
-  if (started && document.pointerLockElement !== canvas) canvas.requestPointerLock?.();
+  if (started && lockOK && document.pointerLockElement !== canvas) tryLock();
 });
+function pause() {
+  title.classList.remove('hidden');
+  hint.textContent = 'Paused. Click to continue';
+  started = false;
+}
 document.addEventListener('pointerlockchange', () => {
-  if (!document.pointerLockElement && started) {
-    title.classList.remove('hidden');
-    hint.textContent = 'Paused. Click to continue';
-    started = false;
-  }
+  if (!document.pointerLockElement && started) pause();
 });
 document.addEventListener('mousemove', (e) => {
-  if (document.pointerLockElement === canvas) player?.onMouseMove(e.movementX, e.movementY);
+  if (playing()) player?.onMouseMove(e.movementX, e.movementY);
 });
 document.addEventListener('mousedown', (e) => {
-  if (document.pointerLockElement === canvas) player?.onMouseDown(e.button);
+  if (playing()) player?.onMouseDown(e.button);
 });
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('wheel', (e) => player?.onWheel(e.deltaY), { passive: true });
 document.addEventListener('keydown', (e) => {
-  if (!e.repeat) player?.onKeyDown(e.code);
+  if (!lockOK && e.code === 'Escape' && started) return pause();
+  if (!e.repeat && playing()) player?.onKeyDown(e.code);
 });
 document.addEventListener('keyup', (e) => player?.onKeyUp(e.code));
 
