@@ -32,6 +32,7 @@ Other commands:
 | `npm test` | ballistics and wind unit tests (Vitest) |
 | `npm run build` | production build into `dist/` |
 | `npm run preview` | serve the production build |
+| `npm run build:artifact` | build for a claude.ai artifact (binary models re-encoded as base64 .txt) |
 | `node tools/mc700.mjs [seed] [samples]` | Monte Carlo of the 700 m shot (see below) |
 
 URL options: `?q=low` (lower shadows, less grass, for weak GPUs), `?debug`

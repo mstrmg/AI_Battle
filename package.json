@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:artifact": "vite build --mode artifact && node tools/pack-artifact.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

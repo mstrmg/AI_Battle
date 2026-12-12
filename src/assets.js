@@ -3,6 +3,25 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 
 const BASE = import.meta.env.BASE_URL + 'assets/';
+// The claude.ai artifact build (`npm run build:artifact`) can't serve .glb or
+// .hdr files, so they ship base64-encoded as .txt and are decoded here.
+const PACKED = import.meta.env.MODE === 'artifact';
+
+async function fetchBytes(url) {
+  if (!PACKED) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return r.arrayBuffer();
+  }
+  const r = await fetch(url + '.txt');
+  if (!r.ok) throw new Error(`${url}.txt: ${r.status}`);
+  const b64 = (await r.text()).trim();
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(b64).buffer;
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
 
 export const MODEL_NAMES = [
   'bolt_action_rifle_7_62', 'shrub_02', 'shrub_04', 'tree_small_02', 'old_military_crate',
@@ -21,6 +40,12 @@ export class Assets {
     this.renderer = renderer;
     this.manager = new THREE.LoadingManager();
     this.gltf = new GLTFLoader(this.manager);
+    // Decode embedded images through <img> (TextureLoader) rather than
+    // fetch + createImageBitmap, which strict content policies can block.
+    this.gltf.register((parser) => {
+      parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+      return { name: 'fl_img_textures' };
+    });
     this.tex = new THREE.TextureLoader(this.manager);
     this.models = {};
     this.textures = {};
@@ -33,7 +58,7 @@ export class Assets {
     const tick = () => onProgress?.(++done / total);
 
     const modelJobs = MODEL_NAMES.map((name) =>
-      this.gltf.loadAsync(`${BASE}models/${name}.glb`).then((g) => {
+      fetchBytes(`${BASE}models/${name}.glb`).then((buf) => this.gltf.parseAsync(buf, `${BASE}models/`)).then((g) => {
         // Blender exports can carry a stray default cube; drop it.
         const stray = [];
         g.scene.traverse((o) => { if (o.name === 'Cube') stray.push(o); });
@@ -59,7 +84,15 @@ export class Assets {
       }
     }
 
-    const hdrJob = new HDRLoader(this.manager).loadAsync(`${BASE}hdri/sky_2k.hdr`).then((t) => {
+    const hdrJob = fetchBytes(`${BASE}hdri/sky_2k.hdr`).then((buf) => {
+      const d = new HDRLoader().parse(buf);
+      const t = new THREE.DataTexture(d.data, d.width, d.height, THREE.RGBAFormat, d.type);
+      t.colorSpace = THREE.LinearSRGBColorSpace;
+      t.minFilter = THREE.LinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.flipY = true;
+      t.needsUpdate = true;
       t.mapping = THREE.EquirectangularReflectionMapping;
       this.sky = t;
       tick();
